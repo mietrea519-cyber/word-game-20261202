@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordloom — weave words in a chain</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>WORDLOOM</h1>
+      <p class="tagline">Weave words in a chain — every word starts where the last one ended.</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">Chain</span><span class="stat-value" id="chain">×0</span></div>
+      <div class="stat"><span class="stat-label">Words</span><span class="stat-value" id="words-count">0</span></div>
+      <div class="stat clock-stat"><span class="stat-label">Time</span><span class="stat-value" id="clock">90s</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="play-area">
+      <div class="board" id="board" role="grid" aria-label="letter board"></div>
+      <p class="chain-hint" id="chain-hint"></p>
+      <div class="word-bar">
+        <span class="word-label">Your word</span>
+        <span class="current-word empty" id="current-word">—</span>
+      </div>
+      <p class="message info" id="message"></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="submit-btn">Weave it ⏎</button>
+        <button type="button" class="btn" id="clear-btn">Clear ⎋</button>
+        <button type="button" class="btn ghost" id="how-btn">How to play</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <h2>Woven words</h2>
+      <ul class="found-list" id="found-list"></ul>
+      <p class="side-note">Tiles you weave pop off the board and fresh letters rain in. Longer chains multiply your points: ×1.25 per link.</p>
+    </aside>
+  </main>
+
+  <section class="overlay" id="screen-title">
+    <div class="panel">
+      <h2>WORDLOOM</h2>
+      <p class="panel-sub">A 90-second word-weaving blitz with one twist: <strong>the chain</strong>.</p>
+      <ol class="rules">
+        <li><strong>Weave a word.</strong> Tap tiles that touch — sideways, up, down or diagonally — to trace a word of 3 letters or more.</li>
+        <li><strong>Follow the chain.</strong> After your first word, every word must start with the <strong>last letter</strong> of the word before it. Gold tiles show where the chain can start.</li>
+        <li><strong>Watch the board change.</strong> Woven tiles pop off and fresh letters rain in, so the board never sits still.</li>
+        <li><strong>Score big.</strong> Rare letters pay more, long words earn a bonus, and each link in your chain multiplies the next word by ×1.25.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> click or tap tiles to trace · <kbd>Enter</kbd> weave the word · <kbd>Esc</kbd> clear the trace</p>
+      <button type="button" class="btn primary big" id="play-btn">Play — 90 seconds</button>
+    </div>
+  </section>
+
+  <section class="overlay hidden" id="screen-end">
+    <div class="panel">
+      <h2>Time!</h2>
+      <p class="panel-sub">Your loom rests. Here is how the round went.</p>
+      <div class="final-grid">
+        <div class="final-stat"><span class="final-label">Score</span><span class="final-value" id="final-score">0</span></div>
+        <div class="final-stat"><span class="final-label">Words woven</span><span class="final-value" id="final-words">0</span></div>
+        <div class="final-stat"><span class="final-label">Longest word</span><span class="final-value" id="final-longest">—</span></div>
+        <div class="final-stat"><span class="final-label">Best chain</span><span class="final-value" id="final-chain">0</span></div>
+      </div>
+      <ul class="found-list recap" id="end-recap"></ul>
+      <button type="button" class="btn primary big" id="again-btn">Weave again</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
